@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lighter_postgres
+    environment:
+      POSTGRES_USER: lighter
+      POSTGRES_PASSWORD: lighter
+      POSTGRES_DB: lighter_perps
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lighter -d lighter_perps"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: lighter_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://lighter:lighter@db:5432/lighter_perps
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
