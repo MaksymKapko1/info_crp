@@ -9,4 +9,5 @@ dependencies = [
     "fastapi[standard]>=0.167.0",
     "pydantic>=2.14.4",
     "sqlalchemy[asyncio]>=2.1.10",
+    "web3>=8.0.0",
 ]
